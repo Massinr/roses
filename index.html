@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Alae</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .text-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 60%, transparent);
+    opacity: 0;
+    animation: fadeInText 2s ease forwards 4.5s;
+  }
+
+  .love-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    color: #8b0000;
+    text-shadow: 0 0 30px rgba(139,0,0,0.6), 0 0 60px rgba(139,0,0,0.3);
+    line-height: 1.1;
+    letter-spacing: 2px;
+  }
+
+  .sorry-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: rgba(180, 60, 60, 0.85);
+    margin-top: 8px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeInText {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scene {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  svg.rose-svg {
+    position: absolute;
+    bottom: 0;
+    overflow: visible;
+  }
+
+  /* Petals shimmer */
+  @keyframes petalShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+  }
+
+  /* Glow pulse */
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+  }
+
+  /* stem grow */
+  @keyframes stemGrow {
+    from { stroke-dashoffset: 600; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes bloomIn {
+    from { opacity: 0; transform-origin: center bottom; transform: scale(0) rotate(-5deg); }
+    to { opacity: 1; transform-origin: center bottom; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes leafReveal {
+    from { opacity: 0; transform-origin: left center; transform: scaleX(0); }
+    to { opacity: 1; transform-origin: left center; transform: scaleX(1); }
+  }
+
+  /* Floating petals */
+  .floating-petal {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0;
+    animation: floatPetal linear infinite;
+  }
+
+  @keyframes floatPetal {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(720deg) scale(0.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="text-container">
+  <div class="love-text">I love you Alae</div>
+  <div class="sorry-text">I am sorry</div>
+</div>
+
+<div class="scene">
+  <svg class="rose-svg" width="400" height="700" viewBox="0 0 400 700" style="left:50%;transform:translateX(-50%)">
+    <defs>
+      <radialGradient id="petalGrad1" cx="50%" cy="60%" r="50%">
+        <stop offset="0%" stop-color="#6b0000"/>
+        <stop offset="50%" stop-color="#8b0000"/>
+        <stop offset="100%" stop-color="#3d0000"/>
+      </radialGradient>
+      <radialGradient id="petalGrad2" cx="40%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#7a0000"/>
+        <stop offset="60%" stop-color="#5c0000"/>
+        <stop offset="100%" stop-color="#2d0000"/>
+      </radialGradient>
+      <radialGradient id="petalGrad3" cx="50%" cy="30%" r="50%">
+        <stop offset="0%" stop-color="#9b1010"/>
+        <stop offset="60%" stop-color="#7a0000"/>
+        <stop offset="100%" stop-color="#4a0000"/>
+      </radialGradient>
+      <radialGradient id="innerGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#3d0000"/>
+        <stop offset="100%" stop-color="#1a0000"/>
+      </radialGradient>
+      <filter id="petalBlur">
+        <feGaussianBlur stdDeviation="0.5"/>
+      </filter>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#1a3d00"/>
+        <stop offset="40%" stop-color="#2d5c00"/>
+        <stop offset="100%" stop-color="#1a3d00"/>
+      </linearGradient>
+      <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2d5c00"/>
+        <stop offset="100%" stop-color="#1a3d00"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ROSE 1 - CENTER -->
+    <!-- Stem -->
+    <path d="M200 700 C200 650 196 580 198 500 C200 420 195 360 200 300" 
+          fill="none" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round"
+          style="stroke-dasharray:600;stroke-dashoffset:600;animation:stemGrow 2s ease forwards 0.5s"/>
+    <!-- Thorns -->
+    <path d="M197 550 C190 545 184 538 192 535" fill="none" stroke="#2d5c00" stroke-width="2.5" stroke-linecap="round"
+          style="opacity:0;animation:bloomIn 0.4s ease forwards 1.5s"/>
+    <path d="M201 480 C208 475 214 468 206 465" fill="none" stroke="#2d5c00" stroke-width="2.5" stroke-linecap="round"
+          style="opacity:0;animation:bloomIn 0.4s ease forwards 1.7s"/>
+    <!-- Leaf Left -->
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 1.8s">
+      <path d="M198 430 C180 410 155 400 150 380 C165 385 185 395 198 430Z" fill="url(#leafGrad)" filter="url(#petalBlur)"/>
+      <path d="M198 430 C178 418 160 392 150 380" fill="none" stroke="#1a3d00" stroke-width="1"/>
+    </g>
+    <!-- Leaf Right -->
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 2s">
+      <path d="M202 390 C220 368 248 360 252 340 C237 347 215 358 202 390Z" fill="url(#leafGrad)" filter="url(#petalBlur)"/>
+      <path d="M202 390 C222 376 244 347 252 340" fill="none" stroke="#1a3d00" stroke-width="1"/>
+    </g>
+    <!-- Sepals -->
+    <g style="opacity:0;animation:bloomIn 0.5s ease forwards 2.3s">
+      <path d="M200 300 C195 285 186 272 185 260 C192 270 198 282 200 300Z" fill="#1a3d00"/>
+      <path d="M200 300 C205 285 214 272 215 260 C208 270 202 282 200 300Z" fill="#1a3d00"/>
+      <path d="M200 300 C188 282 180 268 178 252 C186 263 195 278 200 300Z" fill="#2d5c00"/>
+      <path d="M200 300 C212 282 220 268 222 252 C214 263 205 278 200 300Z" fill="#2d5c00"/>
+    </g>
+    <!-- Rose bloom center -->
+    <g filter="url(#glow)" style="animation:petalShimmer 3s ease-in-out infinite 3s">
+      <!-- Outer petals layer -->
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 2.5s">
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(-40 200 260)"/>
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(0 200 260)"/>
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(40 200 260)"/>
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(80 200 260)"/>
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(120 200 260)"/>
+        <ellipse cx="200" cy="260" rx="38" ry="28" fill="url(#petalGrad2)" transform="rotate(160 200 260)"/>
+      </g>
+      <!-- Mid petals -->
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 2.8s">
+        <ellipse cx="200" cy="258" rx="28" ry="20" fill="url(#petalGrad1)" transform="rotate(-30 200 258)"/>
+        <ellipse cx="200" cy="258" rx="28" ry="20" fill="url(#petalGrad1)" transform="rotate(30 200 258)"/>
+        <ellipse cx="200" cy="258" rx="28" ry="20" fill="url(#petalGrad1)" transform="rotate(90 200 258)"/>
+        <ellipse cx="200" cy="258" rx="28" ry="20" fill="url(#petalGrad1)" transform="rotate(150 200 258)"/>
+        <ellipse cx="200" cy="258" rx="28" ry="20" fill="url(#petalGrad1)" transform="rotate(210 200 258)"/>
+      </g>
+      <!-- Inner petals -->
+      <g style="opacity:0;animation:bloomIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards 3.1s">
+        <ellipse cx="200" cy="256" rx="18" ry="13" fill="url(#petalGrad3)" transform="rotate(-20 200 256)"/>
+        <ellipse cx="200" cy="256" rx="18" ry="13" fill="url(#petalGrad3)" transform="rotate(52 200 256)"/>
+        <ellipse cx="200" cy="256" rx="18" ry="13" fill="url(#petalGrad3)" transform="rotate(124 200 256)"/>
+        <ellipse cx="200" cy="256" rx="18" ry="13" fill="url(#petalGrad3)" transform="rotate(196 200 256)"/>
+      </g>
+      <!-- Core -->
+      <g style="opacity:0;animation:bloomIn 0.5s ease forwards 3.3s">
+        <ellipse cx="200" cy="255" rx="11" ry="9" fill="url(#innerGrad)"/>
+        <ellipse cx="200" cy="254" rx="6" ry="5" fill="#1a0000"/>
+        <ellipse cx="199" cy="253" rx="3" ry="2.5" fill="#0d0000"/>
+      </g>
+    </g>
+
+    <!-- ROSE 2 - LEFT -->
+    <!-- Stem -->
+    <path d="M110 700 C112 650 108 580 106 510 C104 440 108 380 112 320" 
+          fill="none" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round"
+          style="stroke-dasharray:600;stroke-dashoffset:600;animation:stemGrow 2s ease forwards 0.8s"/>
+    <!-- Thorn -->
+    <path d="M109 540 C102 534 96 527 104 524" fill="none" stroke="#2d5c00" stroke-width="2.5" stroke-linecap="round"
+          style="opacity:0;animation:bloomIn 0.4s ease forwards 1.9s"/>
+    <!-- Leaf -->
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 2.1s">
+      <path d="M109 460 C92 438 66 428 60 408 C76 414 98 425 109 460Z" fill="url(#leafGrad)"/>
+      <path d="M109 460 C90 446 70 418 60 408" fill="none" stroke="#1a3d00" stroke-width="1"/>
+    </g>
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 2.3s">
+      <path d="M111 400 C128 378 156 368 160 348 C145 355 122 366 111 400Z" fill="url(#leafGrad)"/>
+    </g>
+    <!-- Sepals -->
+    <g style="opacity:0;animation:bloomIn 0.5s ease forwards 2.6s">
+      <path d="M112 320 C107 305 98 292 97 280 C104 290 110 302 112 320Z" fill="#1a3d00"/>
+      <path d="M112 320 C117 305 126 292 127 280 C120 290 114 302 112 320Z" fill="#1a3d00"/>
+      <path d="M112 320 C100 302 92 288 90 272 C98 283 107 298 112 320Z" fill="#2d5c00"/>
+      <path d="M112 320 C124 302 132 288 134 272 C126 283 117 298 112 320Z" fill="#2d5c00"/>
+    </g>
+    <!-- Rose bloom - left (slightly tilted) -->
+    <g filter="url(#glow)" transform="rotate(-12 112 278)" style="animation:petalShimmer 3.5s ease-in-out infinite 3.2s">
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 2.8s">
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(-40 112 278)"/>
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(0 112 278)"/>
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(40 112 278)"/>
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(80 112 278)"/>
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(120 112 278)"/>
+        <ellipse cx="112" cy="278" rx="36" ry="26" fill="url(#petalGrad2)" transform="rotate(160 112 278)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 3.1s">
+        <ellipse cx="112" cy="276" rx="26" ry="19" fill="url(#petalGrad1)" transform="rotate(-30 112 276)"/>
+        <ellipse cx="112" cy="276" rx="26" ry="19" fill="url(#petalGrad1)" transform="rotate(30 112 276)"/>
+        <ellipse cx="112" cy="276" rx="26" ry="19" fill="url(#petalGrad1)" transform="rotate(90 112 276)"/>
+        <ellipse cx="112" cy="276" rx="26" ry="19" fill="url(#petalGrad1)" transform="rotate(150 112 276)"/>
+        <ellipse cx="112" cy="276" rx="26" ry="19" fill="url(#petalGrad1)" transform="rotate(210 112 276)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards 3.4s">
+        <ellipse cx="112" cy="274" rx="16" ry="12" fill="url(#petalGrad3)" transform="rotate(-20 112 274)"/>
+        <ellipse cx="112" cy="274" rx="16" ry="12" fill="url(#petalGrad3)" transform="rotate(52 112 274)"/>
+        <ellipse cx="112" cy="274" rx="16" ry="12" fill="url(#petalGrad3)" transform="rotate(124 112 274)"/>
+        <ellipse cx="112" cy="274" rx="16" ry="12" fill="url(#petalGrad3)" transform="rotate(196 112 274)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.5s ease forwards 3.6s">
+        <ellipse cx="112" cy="273" rx="10" ry="8" fill="url(#innerGrad)"/>
+        <ellipse cx="112" cy="272" rx="5" ry="4.5" fill="#1a0000"/>
+      </g>
+    </g>
+
+    <!-- ROSE 3 - RIGHT -->
+    <!-- Stem -->
+    <path d="M290 700 C288 650 292 578 294 508 C296 438 290 375 288 315" 
+          fill="none" stroke="url(#stemGrad)" stroke-width="5" stroke-linecap="round"
+          style="stroke-dasharray:600;stroke-dashoffset:600;animation:stemGrow 2s ease forwards 1s"/>
+    <!-- Thorn -->
+    <path d="M292 535 C299 529 305 522 297 519" fill="none" stroke="#2d5c00" stroke-width="2.5" stroke-linecap="round"
+          style="opacity:0;animation:bloomIn 0.4s ease forwards 2.1s"/>
+    <!-- Leaf -->
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 2.4s">
+      <path d="M291 450 C308 428 334 418 340 398 C324 404 302 415 291 450Z" fill="url(#leafGrad)"/>
+      <path d="M291 450 C310 436 330 408 340 398" fill="none" stroke="#1a3d00" stroke-width="1"/>
+    </g>
+    <g style="opacity:0;animation:bloomIn 0.6s ease forwards 2.6s">
+      <path d="M289 385 C272 363 244 355 240 335 C255 342 278 353 289 385Z" fill="url(#leafGrad)"/>
+    </g>
+    <!-- Sepals -->
+    <g style="opacity:0;animation:bloomIn 0.5s ease forwards 2.9s">
+      <path d="M288 315 C283 300 274 287 273 275 C280 285 286 297 288 315Z" fill="#1a3d00"/>
+      <path d="M288 315 C293 300 302 287 303 275 C296 285 290 297 288 315Z" fill="#1a3d00"/>
+      <path d="M288 315 C276 297 268 283 266 267 C274 278 283 293 288 315Z" fill="#2d5c00"/>
+      <path d="M288 315 C300 297 308 283 310 267 C302 278 293 293 288 315Z" fill="#2d5c00"/>
+    </g>
+    <!-- Rose bloom - right (slightly tilted other way) -->
+    <g filter="url(#glow)" transform="rotate(10 288 273)" style="animation:petalShimmer 4s ease-in-out infinite 3.5s">
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 3s">
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(-40 288 273)"/>
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(0 288 273)"/>
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(40 288 273)"/>
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(80 288 273)"/>
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(120 288 273)"/>
+        <ellipse cx="288" cy="273" rx="37" ry="27" fill="url(#petalGrad2)" transform="rotate(160 288 273)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards 3.3s">
+        <ellipse cx="288" cy="271" rx="27" ry="20" fill="url(#petalGrad1)" transform="rotate(-30 288 271)"/>
+        <ellipse cx="288" cy="271" rx="27" ry="20" fill="url(#petalGrad1)" transform="rotate(30 288 271)"/>
+        <ellipse cx="288" cy="271" rx="27" ry="20" fill="url(#petalGrad1)" transform="rotate(90 288 271)"/>
+        <ellipse cx="288" cy="271" rx="27" ry="20" fill="url(#petalGrad1)" transform="rotate(150 288 271)"/>
+        <ellipse cx="288" cy="271" rx="27" ry="20" fill="url(#petalGrad1)" transform="rotate(210 288 271)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards 3.6s">
+        <ellipse cx="288" cy="269" rx="17" ry="12" fill="url(#petalGrad3)" transform="rotate(-20 288 269)"/>
+        <ellipse cx="288" cy="269" rx="17" ry="12" fill="url(#petalGrad3)" transform="rotate(52 288 269)"/>
+        <ellipse cx="288" cy="269" rx="17" ry="12" fill="url(#petalGrad3)" transform="rotate(124 288 269)"/>
+        <ellipse cx="288" cy="269" rx="17" ry="12" fill="url(#petalGrad3)" transform="rotate(196 288 269)"/>
+      </g>
+      <g style="opacity:0;animation:bloomIn 0.5s ease forwards 3.8s">
+        <ellipse cx="288" cy="268" rx="10" ry="8.5" fill="url(#innerGrad)"/>
+        <ellipse cx="288" cy="267" rx="5.5" ry="4.5" fill="#1a0000"/>
+      </g>
+    </g>
+
+    <!-- Ambient glow under roses -->
+    <ellipse cx="200" cy="695" rx="120" ry="12" fill="#4a0000" opacity="0.5" style="animation:glowPulse 3s ease-in-out infinite"/>
+  </svg>
+</div>
+
+<!-- Floating petals -->
+<script>
+  function createPetal() {
+    const petal = document.createElement('div');
+    petal.className = 'floating-petal';
+    const x = 20 + Math.random() * 60;
+    const size = 6 + Math.random() * 10;
+    const duration = 6 + Math.random() * 8;
+    const delay = Math.random() * 4;
+    petal.style.cssText = `
+      left: ${x}%;
+      bottom: ${20 + Math.random() * 40}%;
+      width: ${size}px;
+      height: ${size * 0.7}px;
+      background: radial-gradient(ellipse, #6b0000, #3d0000);
+      border-radius: 50% 0 50% 0;
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+      transform-origin: center center;
+    `;
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), (duration + delay) * 1000);
+  }
+
+  // Start floating petals after roses bloom
+  setTimeout(() => {
+    setInterval(createPetal, 800);
+    for (let i = 0; i < 5; i++) setTimeout(createPetal, i * 300);
+  }, 4000);
+</script>
+</body>
+</html>
